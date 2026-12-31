@@ -1,0 +1,17 @@
+{
+  "id": "lff",
+  "name": "You Don't Know Jack Louder! Faster! Funnier!",
+  "exe": "YDKJ Louder.exe",
+  "default_dir": "E:/ydkj/YOU DON'T KNOW JACK LOUDER! FASTER! FUNNIER!",
+  "patches": [
+    {
+      "id": "copy-cache",
+      "name": "Copy CD folder into item folder (no CD)",
+      "type": "copy-tree",
+      "cd_dir": "LOUDERCA",
+      "dest": "LouderItems",
+      "default_source": "E:/ydkj/CDs/lff.iso",
+      "note": "Start the game EXE directly, not JackLaunch.exe."
+    }
+  ]
+}
