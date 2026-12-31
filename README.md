@@ -1,6 +1,8 @@
 # JackPatch
 Patching tool for YDKJ games.
-!(https://github.com/pivotanimationsforyou7-ship-it/JackPatch/raw/main/img.png)
+![alt text][logo]
+
+[logo]: https://github.com/pivotanimationsforyou7-ship-it/JackPatch/raw/main/img.png "program screenshot"
 
 # DISCLAIMER
 i vibecoded most of this. just so yall know.
