@@ -1,0 +1,98 @@
+{
+  "id": "ydkj5",
+  "name": "You Don't Know Jack 5th Dementia",
+  "exe": "YDKJ5.exe",
+  "default_dir": "E:/YOU DON'T KNOW JACK 5TH DEMENTIA/YDKJ5",
+  "patches": [
+    {
+      "id": "nocd",
+      "name": "No-CD: hard-drive content (copy CD data, set content path)",
+      "type": "steps",
+      "default_source": "E:/YOU DON'T KNOW JACK 5TH DEMENTIA/CD/YDKJ5.ISO",
+      "steps": [
+        {
+          "id": "cd-data",
+          "type": "copy-tree",
+          "cd_dir": "/",
+          "dest": "CD",
+          "include": ["JVIMETA.DAT", "MPJ_*.DAT"]
+        },
+        {
+          "id": "content-path",
+          "type": "class-const",
+          "dat": "code/app.dat",
+          "class": "jellyvision/mpj/Main.class",
+          "find": "CDROM",
+          "replace": "{install}\\CD\\JVIMETA.DAT"
+        }
+      ],
+      "note": "Copies the CD data files (JVIMETA.DAT and MPJ_*.DAT, about 350 MB) into the CD folder of the game, then changes the default content path in code/app.dat from CDROM to that folder. No EXE is changed. Start YDKJ5.exe directly; the game no longer needs a CD or mounted ISO. Undo removes the CD folder and restores code/app.dat."
+    },
+    {
+      "id": "5dstart",
+      "name": "5dstart",
+      "type": "zip-overlay",
+      "url": "http://web.archive.org/web/20071009183759if_/http://www.jellyvision.com/showroom/ydkj/pages/support/5dstart.zip",
+      "dest": ".",
+      "note": "Downloads 5dstart from an archive of Jellyvision's website and copies it over the game folder. This gets the game running, but the audio will be glitching a bit, and the entire window will be offcenter. If you want the full experience, use a VM."
+    },
+    {
+      "id": "audiocut",
+      "name": "Fix voice and music cut-offs",
+      "type": "file-bytes",
+      "file": "jellyengine.dll",
+      "rva": "0x7475",
+      "find": "76 20",
+      "replace": "72 20",
+      "note": "Changes one conditional jump in the audio channel position check of jellyengine.dll (jbe -> jb at RVA 0x7475). When the playback cursor sits exactly on the half of the 2-second ring buffer (byte 44100), the channel counted itself one ring buffer further than it was, fed the next half at once and released the sound early. Voice lines and music therefore stopped after about 1 second (or less) instead of playing their full length. No other file is changed; the original jellyengine.dll is backed up first."
+    },
+    {
+      "id": "plugdll",
+      "name": "plugdll",
+      "type": "zip-overlay",
+      "url": "http://web.archive.org/web/20071009183748if_/http://www.jellyvision.com/showroom/ydkj/pages/plugdll.zip",
+      "dest": ".",
+      "note": "Downloads plugdll from an archive of Jellyvision's website and copies it over the game folder. This gets the game running, but the audio will be glitching a bit, and the entire window will be offcenter. If you want the full experience, use a VM."
+    },
+    {
+      "id": "online",
+      "name": "Online mode: nuwon.net servers + local update URL",
+      "type": "steps",
+      "steps": [
+        {
+          "id": "update-url",
+          "type": "class-const",
+          "dat": "code/app.dat",
+          "class": "jellyvision/mpj/Main.class",
+          "find": "mpj.update.won.net",
+          "replace": "127.0.0.1"
+        },
+        {
+          "id": "server-list",
+          "type": "class-const",
+          "dat": "code/app.dat",
+          "class": "jellyvision/mpj/Main.class",
+          "find": "mpj.central.won.net:15101,mpj.east.won.net:15101,mpj.west.won.net:15101",
+          "replace": "mpj.central.nuwon.net:15101,mpj.east.nuwon.net:15101,mpj.west.nuwon.net:15101"
+        },
+        {
+          "id": "jack-url",
+          "type": "class-const",
+          "dat": "code/app.dat",
+          "class": "jellyvision/mpj/Main.class",
+          "find": "http://jack.won.net",
+          "replace": "http://jack.nuwon.net"
+        },
+        {
+          "id": "lobby-url",
+          "type": "class-const",
+          "dat": "code/app.dat",
+          "class": "jellyvision/mpj/Main$1.class",
+          "find": "baldur.won.net:15101",
+          "replace": "baldur.nuwon.net:15101"
+        }
+      ],
+      "note": "Changes the online URLs in code/app.dat (Java classes). The update URL host mpj.update.won.net becomes 127.0.0.1, and the other won.net host names become nuwon.net: the server list mpj.central/mpj.east/mpj.west, http://jack.won.net and the lobby address baldur.won.net. MANIFEST.MF digests are updated. Undo restores code/app.dat. AdApi.cfg and the DLLs are not changed."
+    }
+  ]
+}

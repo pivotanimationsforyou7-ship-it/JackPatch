@@ -1,0 +1,17 @@
+{
+  "id": "offline",
+  "name": "You Don't Know Jack - Offline",
+  "exe": "YDKJ Offline.exe",
+  "default_dir": "E:/ydkj/You Don't Know Jack Offline",
+  "patches": [
+    {
+      "id": "copy-cache",
+      "name": "Copy CD folder into item folder (no CD)",
+      "type": "copy-tree",
+      "cd_dir": "OFFLINEC",
+      "dest": "OfflineItems",
+      "default_source": "E:/ydkj/CDs/offline.iso",
+      "note": "Start the game EXE directly, not JackLaunch.exe."
+    }
+  ]
+}

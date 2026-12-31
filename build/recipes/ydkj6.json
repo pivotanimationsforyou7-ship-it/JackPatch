@@ -1,0 +1,26 @@
+{
+  "id": "ydkj6",
+  "name": "You Don't Know Jack Volume 6: The Lost Gold",
+  "exe": "YDKJ6.exe",
+  "steam_dir": "YDKJ_VOL6",
+  "patches": [
+    {
+      "id": "win10-fix",
+      "name": "Windows 10/11 Fix + Launcher + HD + Demo (ydkj6fix)",
+      "type": "zip-overlay",
+      "url": "https://github.com/dedz212/ydkj6fix/archive/refs/heads/main.zip",
+      "dest": ".",
+      "exclude": ["README.md"],
+      "note": "US Volume 6 (Steam or CD). Downloads dedz212/ydkj6fix from GitHub and copies it over the game folder. Start \"YDKJ6 Deflasher.exe\" after applying; pick a resolution on first launch."
+    },
+	{
+      "id": "display-fix",
+      "name": "YDKJ6 Display Patch",
+      "type": "zip-overlay",
+      "url": "http://web.archive.org/web/20071009183822if_/http://www.jellyvision.com/showroom/ydkj/pages/support/ydkj6_display_patch.zip",
+      "dest": ".",
+      "exclude": ["instructions.txt"],
+      "note": "Downloads ydkj6_display_patch from an archive of Jellyvision's website and copies it over the game folder."
+    }
+  ]
+}

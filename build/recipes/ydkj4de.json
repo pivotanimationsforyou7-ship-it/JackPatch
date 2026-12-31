@@ -1,0 +1,17 @@
+{
+  "id": "ydkj4de",
+  "name": "You Don't Know Jack 4 (German / DE)",
+  "exe": "YDKJ 4.exe",
+  "default_dir": "E:/ydkj/YOU DON'T KNOW JACK 4 DE",
+  "patches": [
+    {
+      "id": "win10-fix",
+      "name": "Windows 10/11 Fix + Launcher + HD (ydkj4fix)",
+      "type": "zip-overlay",
+      "url": "https://github.com/dedz212/ydkj4fix/archive/refs/heads/main.zip",
+      "dest": ".",
+      "exclude": ["README.md"],
+      "note": "German Vol. 4 is a localization of US Vol. 6, not US Vol. 4. Downloads dedz212/ydkj4fix from GitHub and copies it over the game folder. Start \"YDKJ 4 Launcher.exe\" after applying; pick a resolution on first launch."
+    }
+  ]
+}

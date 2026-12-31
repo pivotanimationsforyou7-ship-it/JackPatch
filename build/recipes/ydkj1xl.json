@@ -1,0 +1,17 @@
+{
+  "id": "ydkj1xl",
+  "name": "You Don't Know Jack Volume 1 XL",
+  "exe": "YDKJV1.EXE",
+  "steam_dir": "YDKJ_VOL1XL",
+  "patches": [
+    {
+      "id": "uncensored-gibber",
+      "name": "Uncensored gibberish responses (original GIBBER.SRF)",
+      "type": "files-overlay",
+      "from": "files",
+      "include": ["GIBBER.SRF"],
+      "dest": ".",
+      "note": "Replaces GIBBER.SRF with the original uncensored Volume 1 file. The question pack version censors the host's replies to gibberish answers. The old file is backed up first; use Undo to restore it."
+    }
+  ]
+}
