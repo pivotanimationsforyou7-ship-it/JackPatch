@@ -2,7 +2,7 @@
 name = "jackpatch"
 version = "0.2.0"
 edition = "2021"
-description = "JackPatch: apply and undo data-only patches for disc-era games (Rust port of the Python tool)"
+description = "JackPatch: apply and undo data-only patches for YDKJ games"
 
 [[bin]]
 name = "jackpatch"
