@@ -230,7 +230,26 @@ pub fn plan_totals(jobs: &[Job]) -> Counts {
 
 pub fn apply_jobs(install: &Path, game: &Recipe, jobs: &mut [Job]) -> Result<Counts> {
     let mut total = Counts::default();
-    for j in jobs {
+    for j in jobs.iter_mut() {
+        // Steps that edit an installed file must be prepared from the file as it is
+        // now, so two edits of the same file in one steps patch add up.
+        if j.patch.kind == "class-const" || j.patch.kind == "file-bytes" {
+            j.tree.close();
+            let mut nolog = |_: &str| {};
+            let mut tree = open_patch_source(
+                &j.patch,
+                None,
+                &mut nolog,
+                Some(install),
+                Path::new("."),
+            )?;
+            j.plan = build_plan(
+                install,
+                j.patch.dest.as_deref().unwrap_or("."),
+                tree.as_mut(),
+            )?;
+            j.tree = tree;
+        }
         let res = apply_plan(install, game, &j.patch, &j.plan, j.tree.as_mut())?;
         total.new += res.new;
         total.overwrite += res.overwrite;
