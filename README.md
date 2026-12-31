@@ -7,12 +7,16 @@ i vibecoded most of this. just so yall know.
 # what does this do?
 it lets you:
 apply premade patches for YDKJ games
+
 download patches made by the community
+
 upload patches you made
 
 # will this break my pc?
 answer is: it depends.
+
 if you're using the built-in patches, then you'll probably be fine.
+
 if you download community-made stuff, then just be careful of what you download, ok?
 
 # what games does this support.
